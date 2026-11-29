@@ -3237,6 +3237,10 @@ canvas#game {
   // por debajo del mínimo de furia espera METER_GRACE_MS; a partir del mínimo espera METER_GRACE_HIGH_MS.
   const STREAK_WINDOW_MS = 1600;
   const COMBO_GAIN_BASE = 2, COMBO_GAIN_STEP = 2;
+  // Los golpes lentos (patada, cargado) tardan mas y empujan mas lejos: dan mas tiempo para seguir
+  // la racha y llenan mas barra por golpe, para que un combo de patadas rinda como uno de puños
+  const STREAK_WINDOW_BY_MOVE = { kick: 2400, heavy: 2400 };
+  const COMBO_GAIN_BY_MOVE = { kick: 1.6, heavy: 1.4 };
   // MEDIDOR "FURY" (las 4 letras bajo la barra): empieza lleno, así la primera furia es libre.
   // Activar la furia lo vacía; para volver a usarla hay que llenarlo jugando bien:
   const FURY_GAIN = { streak: 4, dodge: 12, special: 20, throw: 6, guardBreak: 10, fullHeavy: 6 };
@@ -3288,12 +3292,14 @@ canvas#game {
   const GUARD_WEAK = 2;        // golpes siguientes con protección a medias
   const GUARD_RECOVER_MS = 1500;
   // Racha: suma un golpe recibido por el rival y corta la del rival
-  function countStreak(owner, target) {
-    const win = msToFrames(STREAK_WINDOW_MS);
+  function countStreak(owner, target, type) {
+    // la ventana la marca el golpe anterior (lo que tardas en recuperarte de el y volver a acercarte)
+    const win = msToFrames(STREAK_WINDOW_BY_MOVE[owner.lastHitType] || STREAK_WINDOW_MS);
+    owner.lastHitType = type;
     owner.streak = owner.streak > 0 && frame - owner.lastHitF <= win ? owner.streak + 1 : 1;
     owner.lastHitF = frame;
     target.streak = 0;
-    if (owner.streak >= 2) addEnergy(owner, COMBO_GAIN_BASE + COMBO_GAIN_STEP * Math.min(owner.streak, 8));
+    if (owner.streak >= 2) addEnergy(owner, (COMBO_GAIN_BASE + COMBO_GAIN_STEP * Math.min(owner.streak, 8)) * (COMBO_GAIN_BY_MOVE[type] || 1));
     if (owner.streak >= 3) furyGain(owner, FURY_GAIN.streak);
     owner.lastCombo = owner.streak;
     owner.comboShow = 70;
@@ -3887,7 +3893,7 @@ canvas#game {
       owner.guardStrain = 0;
       owner.guardRecover = 0;
       owner.combo = 0;
-      countStreak(owner, target);
+      countStreak(owner, target, 'grab');
       furyGain(owner, FURY_GAIN.throw);
       target.hp = clamp(target.hp - damage, 0, 100);
       Object.assign(target, { action: null, buffer: null, jumpBuf: 0, dashing: null, guarding: false, blockstun: false });
@@ -3950,7 +3956,7 @@ canvas#game {
     owner.combo = inHitstun ? owner.combo + 1 : 1;
     const scale = Math.max(0.5, 1 - 0.12 * (owner.combo - 1)); // cada golpe extra del combo pega un poco menos
     target.hp = clamp(target.hp - Math.max(1, damage * scale), 0, 100);
-    countStreak(owner, target);   // solo las rachas llenan la barra (y solo la del atacante)
+    countStreak(owner, target, move.type);   // solo las rachas llenan la barra (y solo la del atacante)
     target.action = null;
     target.buffer = null;
     target.jumpBuf = 0;
