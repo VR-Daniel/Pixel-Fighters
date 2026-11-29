@@ -1,20 +1,20 @@
 {
   "title": [
-    "assets/sound/menu/originals/1. final_exam_arena.mp3",
-    "assets/sound/menu/originals/1. tenure_track_brawl.mp3"
+    "assets/sound/menu/1. final_exam_arena.mp3",
+    "assets/sound/menu/1. tenure_track_brawl.mp3"
   ],
   "select": [
-    "assets/sound/menu/originals/2. before_the_first_punch.mp3",
-    "assets/sound/menu/originals/2. final_contender_stance.mp3"
+    "assets/sound/menu/2. before_the_first_punch.mp3",
+    "assets/sound/menu/2. final_contender_stance.mp3"
   ],
   "vs": [
-    "assets/sound/menu/originals/versus1.mp3",
-    "assets/sound/menu/originals/versus2.mp3",
-    "assets/sound/menu/originals/versus3.mp3",
-    "assets/sound/menu/originals/versus4.mp3"
+    "assets/sound/menu/versus1.mp3",
+    "assets/sound/menu/versus2.mp3",
+    "assets/sound/menu/versus3.mp3",
+    "assets/sound/menu/versus4.mp3"
   ],
   "victory": [
-    "assets/sound/menu/originals/versus2.mp3",
-    "assets/sound/menu/originals/versus3.mp3"
+    "assets/sound/menu/versus2.mp3",
+    "assets/sound/menu/versus3.mp3"
   ]
 }
