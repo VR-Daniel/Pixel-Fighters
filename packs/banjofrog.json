@@ -1,0 +1,212 @@
+{
+  "fighters": [
+    {
+      "id": "banjofrog",
+      "name": "BANJO FROG",
+      "heightCm": 100,
+      "color": "#8a6a3a",
+      "dark": "#4a3a22",
+      "light": "#f2e2c0",
+      "skin": "#a8864e",
+      "hair": "#5a4428",
+      "accent": "#e8a020",
+      "glow": "#e8a020",
+      "speed": 6.0,
+      "power": 0.8,
+      "reach": 1.3,
+      "specialPower": 1.3,
+      "sprites": {
+        "idle": {
+          "src": "assets/characters/banjofrog.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            0,
+            1
+          ],
+          "frames": 2,
+          "frameDuration": 17,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "walk": {
+          "src": "assets/characters/banjofrog.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            2,
+            3
+          ],
+          "frames": 2,
+          "frameDuration": 7,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "crouch": {
+          "src": "assets/characters/banjofrog.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            4
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "jump": {
+          "src": "assets/characters/banjofrog.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            5,
+            6
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "punch": {
+          "src": "assets/characters/banjofrog.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            7
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "kick": {
+          "src": "assets/characters/banjofrog.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            8
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "block": {
+          "src": "assets/characters/banjofrog.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            9
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "special": {
+          "src": "assets/characters/banjofrog.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            10
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "hurt": {
+          "src": "assets/characters/banjofrog.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            11
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "doublePunch": {
+          "src": "assets/characters/banjofrog-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            0,
+            1
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "heavy": {
+          "src": "assets/characters/banjofrog-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            2,
+            3
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "grab": {
+          "src": "assets/characters/banjofrog-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            4,
+            5
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "dash": {
+          "src": "assets/characters/banjofrog-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            6
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "backdash": {
+          "src": "assets/characters/banjofrog-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            7
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "fury": {
+          "src": "assets/characters/banjofrog-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            8
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        }
+      },
+      "category": "collectibles",
+      "voice": "male",
+      "quote": "Ribbit... then SPLAT!",
+      "spirit": "trex"
+    }
+  ]
+}

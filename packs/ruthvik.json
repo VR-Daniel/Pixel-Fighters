@@ -1,0 +1,212 @@
+{
+  "fighters": [
+    {
+      "id": "ruthvik",
+      "name": "RUTHVIK",
+      "heightCm": 183,
+      "color": "#e9e6df",
+      "dark": "#1c1b1e",
+      "light": "#ffffff",
+      "skin": "#b57a55",
+      "hair": "#141012",
+      "accent": "#f4f8ff",
+      "glow": "#f4f8ff",
+      "speed": 4.7,
+      "power": 0.9,
+      "reach": 1.15,
+      "specialPower": 1.05,
+      "sprites": {
+        "idle": {
+          "src": "assets/characters/ruthvik.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            0,
+            1
+          ],
+          "frames": 2,
+          "frameDuration": 17,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "walk": {
+          "src": "assets/characters/ruthvik.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            2,
+            3
+          ],
+          "frames": 2,
+          "frameDuration": 7,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "crouch": {
+          "src": "assets/characters/ruthvik.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            4
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "jump": {
+          "src": "assets/characters/ruthvik.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            5,
+            6
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "punch": {
+          "src": "assets/characters/ruthvik.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            7
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "kick": {
+          "src": "assets/characters/ruthvik.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            8
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "block": {
+          "src": "assets/characters/ruthvik.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            9
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "special": {
+          "src": "assets/characters/ruthvik.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            10
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "hurt": {
+          "src": "assets/characters/ruthvik.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            11
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "doublePunch": {
+          "src": "assets/characters/ruthvik-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            0,
+            1
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "heavy": {
+          "src": "assets/characters/ruthvik-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            2,
+            3
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "grab": {
+          "src": "assets/characters/ruthvik-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            4,
+            5
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "dash": {
+          "src": "assets/characters/ruthvik-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            6
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "backdash": {
+          "src": "assets/characters/ruthvik-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            7
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "fury": {
+          "src": "assets/characters/ruthvik-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            8
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        }
+      },
+      "category": "people",
+      "voice": "male",
+      "quote": "Everything is a spectrum.",
+      "spirit": "elephant"
+    }
+  ]
+}

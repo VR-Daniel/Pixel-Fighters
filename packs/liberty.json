@@ -1,0 +1,212 @@
+{
+  "fighters": [
+    {
+      "id": "liberty",
+      "name": "LIBERTY",
+      "heightCm": 250,
+      "color": "#6fae9c",
+      "dark": "#2f5a52",
+      "light": "#a9d8c8",
+      "skin": "#7fbcaa",
+      "hair": "#5e9a8a",
+      "accent": "#3fc7b8",
+      "glow": "#3fc7b8",
+      "speed": 3.4,
+      "power": 1.4,
+      "reach": 1.0,
+      "specialPower": 0.9,
+      "sprites": {
+        "idle": {
+          "src": "assets/characters/liberty.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            0,
+            1
+          ],
+          "frames": 2,
+          "frameDuration": 17,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "walk": {
+          "src": "assets/characters/liberty.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            2,
+            3
+          ],
+          "frames": 2,
+          "frameDuration": 7,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "crouch": {
+          "src": "assets/characters/liberty.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            4
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "jump": {
+          "src": "assets/characters/liberty.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            5,
+            6
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "punch": {
+          "src": "assets/characters/liberty.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            7
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "kick": {
+          "src": "assets/characters/liberty.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            8
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "block": {
+          "src": "assets/characters/liberty.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            9
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "special": {
+          "src": "assets/characters/liberty.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            10
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "hurt": {
+          "src": "assets/characters/liberty.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            11
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "doublePunch": {
+          "src": "assets/characters/liberty-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            0,
+            1
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "heavy": {
+          "src": "assets/characters/liberty-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            2,
+            3
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "grab": {
+          "src": "assets/characters/liberty-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            4,
+            5
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "dash": {
+          "src": "assets/characters/liberty-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            6
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "backdash": {
+          "src": "assets/characters/liberty-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            7
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "fury": {
+          "src": "assets/characters/liberty-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            8
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        }
+      },
+      "category": "collectibles",
+      "voice": "female",
+      "quote": "Plan A: the law. Plan B: my fists.",
+      "spirit": "bald_eagle"
+    }
+  ]
+}

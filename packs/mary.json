@@ -1,0 +1,212 @@
+{
+  "fighters": [
+    {
+      "id": "mary",
+      "name": "MARY",
+      "heightCm": 168,
+      "color": "#e0569a",
+      "dark": "#5e1a3e",
+      "light": "#ffc2df",
+      "skin": "#f0c8b0",
+      "hair": "#9a7048",
+      "accent": "#ff7fbf",
+      "glow": "#ff7fbf",
+      "speed": 3.7,
+      "power": 1.15,
+      "reach": 0.95,
+      "specialPower": 1.15,
+      "sprites": {
+        "idle": {
+          "src": "assets/characters/mary.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            0,
+            1
+          ],
+          "frames": 2,
+          "frameDuration": 17,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "walk": {
+          "src": "assets/characters/mary.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            2,
+            3
+          ],
+          "frames": 2,
+          "frameDuration": 7,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "crouch": {
+          "src": "assets/characters/mary.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            4
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "jump": {
+          "src": "assets/characters/mary.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            5,
+            6
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "punch": {
+          "src": "assets/characters/mary.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            7
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "kick": {
+          "src": "assets/characters/mary.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            8
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "block": {
+          "src": "assets/characters/mary.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            9
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "special": {
+          "src": "assets/characters/mary.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            10
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "hurt": {
+          "src": "assets/characters/mary.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            11
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "doublePunch": {
+          "src": "assets/characters/mary-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            0,
+            1
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "heavy": {
+          "src": "assets/characters/mary-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            2,
+            3
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "grab": {
+          "src": "assets/characters/mary-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            4,
+            5
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "dash": {
+          "src": "assets/characters/mary-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            6
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "backdash": {
+          "src": "assets/characters/mary-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            7
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "fury": {
+          "src": "assets/characters/mary-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            8
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        }
+      },
+      "category": "people",
+      "voice": "female",
+      "quote": "I'll show you how adorable my fists are!",
+      "spirit": "sheep"
+    }
+  ]
+}

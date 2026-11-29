@@ -1,0 +1,4 @@
+{
+  "image": "assets/map/world.png",
+  "bounds": { "west": -166, "east": 185.5, "north": 104.6, "south": -70.1 }
+}

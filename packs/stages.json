@@ -1,0 +1,241 @@
+{
+  "region": {
+    "id": "princeton",
+    "name": "PRINCETON",
+    "subtitle": "New Jersey, USA",
+    "lat": 40.3487,
+    "lon": -74.6593
+  },
+  "stages": [
+    {
+      "id": "guyot",
+      "name": "Guyot Hall",
+      "kind": "training",
+      "image": "assets/stages/guyot.png",
+      "description": "Built in the early 1900s, this Gothic building was once home to the departments of Ecology & Evolutionary Biology and Geosciences. Its crown jewel is a nearly complete Allosaurus skeleton. It is currently under renovation, so the workers might finally find the gold rumored to be hidden somewhere in the basement... or a rock-hard bagel that fell behind a cabinet decades ago. Either way, try not to wake up the dinosaur.",
+      "parallax": {
+        "back": 0.3,
+        "front": 1.0
+      },
+      "effects": [
+        "quake"
+      ],
+      "music": [
+        "assets/sound/tracks/1. bone_hall_duel.mp3",
+        "assets/sound/tracks/1. cretaceous_combat.mp3"
+      ]
+    },
+    {
+      "id": "conference",
+      "name": "Poster Session",
+      "kind": "training",
+      "image": "assets/stages/conference.png",
+      "description": "Conferences are where \"never meet your heroes\" stops being a saying and becomes a lived experience. So why not use the poster session to smooth out a few rough edges, knuckles first, with Reviewer 2? Bring business cards and an ice pack.",
+      "parallax": {
+        "back": 0.3,
+        "front": 1.0
+      },
+      "ambient": [
+        "assets/sound/ambient/crowd_murmuring.mp3"
+      ],
+      "music": [
+        "assets/sound/tracks/2. poster_board_rumble.mp3",
+        "assets/sound/tracks/2. poster_session_shuffle.mp3"
+      ]
+    },
+    {
+      "id": "woods",
+      "name": "The Woods",
+      "kind": "temple",
+      "image": "assets/stages/woods.png",
+      "description": "Exactly what the name promises: a lot of wood. That doesn't make it any less worth the visit. Every tree looks the same, so getting lost is easy, but walk in any direction long enough and you'll end up somewhere, Princeton isn't that big. Experts (user Mothman74 on Reddit) report sightings of a strange creature. Nobody knows if it's the Jersey Devil or a grad student on their fifth espresso.",
+      "parallax": {
+        "back": 0.3,
+        "front": 1.0
+      },
+      "effects": [
+        "fog"
+      ],
+      "ambient": [
+        "assets/sound/ambient/crickets.mp3",
+        "assets/sound/ambient/owls.mp3"
+      ],
+      "music": [
+        "assets/sound/tracks/3. moonlit_forest_skirmish.mp3",
+        "assets/sound/tracks/3. pumpkin_patch_brawl.mp3"
+      ]
+    },
+    {
+      "id": "ivy",
+      "name": "Ivy Inn",
+      "kind": "rooftop",
+      "image": "assets/stages/ivy.png",
+      "description": "Don't let the name fool you: there are no rooms at this inn, just $2 beers and karaoke on Thursdays, and if you fall asleep, you're out. One of Princeton's most legendary pubs. What happens at the Ivy stays at the Ivy. After 10 PM you'll meet its \"characters\": regulars with no shame left to lose. Tonight, you might become one.",
+      "parallax": {
+        "back": 0.3,
+        "front": 1.0
+      },
+      "effects": [
+        "petals"
+      ],
+      "ambient": [
+        "assets/sound/ambient/pub_chatter.mp3"
+      ],
+      "music": [
+        "assets/sound/tracks/4. last_call_ruckus.mp3",
+        "assets/sound/tracks/4. the_tavern_scuffle.mp3"
+      ]
+    },
+    {
+      "id": "train",
+      "name": "Princeton Junction",
+      "kind": "rooftop",
+      "image": "assets/stages/train.png",
+      "description": "A stop in the middle of nowhere that lets you transfer to a place in the middle of nowhere. First-time travelers are often shocked to learn that Princeton and Princeton Junction are two different stations, and that their ticket doesn't cover the last 5.5 miles. Welcome to the Dinky: the shortest train ride with the longest wait.",
+      "parallax": {
+        "back": 0.3,
+        "front": 1.0
+      },
+      "effects": [
+        "heat"
+      ],
+      "feetY": 448,
+      "ambient": [
+        "assets/sound/ambient/train_sound.mp3"
+      ],
+      "ambientEvents": [
+        {
+          "src": "assets/sound/ambient/train_announcement.mp3",
+          "per": "round",
+          "duck": 0.1
+        }
+      ],
+      "music": [
+        "assets/sound/tracks/5. iron_express.mp3",
+        "assets/sound/tracks/5. steel_bound_pursuit.mp3"
+      ]
+    },
+    {
+      "id": "lake",
+      "name": "IAS",
+      "kind": "temple",
+      "image": "assets/stages/lake.png",
+      "description": "Ask where Princeton University is and the answer always confuses people: in Princeton. Apparently whoever named the university after the town didn't foresee the linguistic chaos. Why does it matter? Because everyone thinks Einstein taught at Princeton University. He didn't, he was at the Institute for Advanced Study, in Princeton, the town (though he surely gave a guest lecture or two on campus). Relatively speaking, close enough.",
+      "parallax": {
+        "back": 0.3,
+        "front": 1.0
+      },
+      "variants": [
+        {
+          "when": [
+            "einstein"
+          ],
+          "image": "assets/stages/lake_alt.png"
+        }
+      ],
+      "music": [
+        "assets/sound/tracks/6. equations_in_the_pines.mp3",
+        "assets/sound/tracks/6. etals_in_the_pit.mp3"
+      ]
+    },
+    {
+      "id": "ogc",
+      "name": "Grad College",
+      "kind": "rooftop",
+      "image": "assets/stages/ogc.png",
+      "description": "One of the most beautiful places on campus, despite what might be the highest concentration of dust and asbestos per million in the United States. Its main tower houses a 36-ton carillon with 67 bells that, to the delight of visitors and the torment of residents, rings every Sunday at noon for at least an hour. Losing a fight here? Just hold on until Sunday, you might get saved by the bell.",
+      "parallax": {
+        "back": 0.3,
+        "front": 1.0
+      },
+      "effects": [
+        "snow",
+        "fog",
+        "aurora"
+      ],
+      "ambient": [
+        "assets/sound/ambient/winter_wind.mp3"
+      ],
+      "music": [
+        "assets/sound/tracks/7. midnight_nn_the_spire.mp3",
+        "assets/sound/tracks/7. winter_serm_standoff.mp3"
+      ]
+    },
+    {
+      "id": "welles",
+      "name": "Grovers Mill",
+      "kind": "temple",
+      "image": "assets/stages/welles.png",
+      "description": "Site of one of the most iconic events of the last century: in 1938, people who tuned in late mistook a radio drama for a real news broadcast, and legend says some even went out to shoot at the sky, convinced the Martians had landed (then why not to shoot at land?). Today a plaque reminds us how gullible we are. Maybe that's why intelligent life never visits.",
+      "parallax": {
+        "back": 0.3,
+        "front": 1.0
+      },
+      "effects": [
+        "mist",
+        "glow"
+      ],
+      "music": [
+        "assets/sound/tracks/8. invasion_at_miller’s_farm.mp3",
+        "assets/sound/tracks/8. march_of_the_red_skies.mp3"
+      ]
+    },
+    {
+      "id": "ferry",
+      "name": "Hudson Ferry",
+      "kind": "rooftop",
+      "image": "assets/stages/ferry.png",
+      "description": "From here you can see Lady Liberty, one of New York's most famous tourist traps. People pay hundreds of dollars for private tours to see her up close, when the Staten Island Ferry shows you the same view for free. And although she stands on the New Jersey side of the Hudson, an agreement from 1834 says she belongs to New York. New Jersey is still waiting for the rematch. This could be it.",
+      "parallax": {
+        "back": 0.3,
+        "front": 1.0
+      },
+      "variants": [
+        {
+          "when": [
+            "liberty"
+          ],
+          "image": "assets/stages/ferry_alt.png"
+        }
+      ],
+      "effects": [
+        "wind"
+      ],
+      "ambient": [
+        "assets/sound/ambient/ferry_water.mp3",
+        "assets/sound/ambient/seagulls.mp3"
+      ],
+      "ambientEvents": [
+        {
+          "src": "assets/sound/ambient/ferry_horn.mp3",
+          "per": "match"
+        }
+      ],
+      "music": [
+        "assets/sound/tracks/9. cannonball_gambit.mp3",
+        "assets/sound/tracks/9. high_tide_showdown.mp3"
+      ]
+    },
+    {
+      "id": "wawa",
+      "name": "Wawa",
+      "kind": "training",
+      "image": "assets/stages/wawa.png",
+      "description": "Hard to believe, but the best burgers in Princeton are right here: cheese, double patty, pickles, onions and mayo for $7. Fun fact: the 3 AM ones taste way better than the 3 PM ones. Science has yet to explain why. Watch out for the wet floor, the cashier has seen things.",
+      "parallax": {
+        "back": 0.3,
+        "front": 1.0
+      },
+      "effects": [
+        "flicker"
+      ],
+      "ambient": [
+        "assets/sound/ambient/humming.mp3"
+      ],
+      "music": [
+        "assets/sound/tracks/10. after_hours_vending.mp3",
+        "assets/sound/tracks/10. aisle_three_brawl.mp3"
+      ]
+    }
+  ]
+}
