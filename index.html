@@ -3141,6 +3141,8 @@ canvas#game {
        shake    temblor de pantalla mientras pasa   flicker  aparece y desaparece (gato de Schrödinger)
        stomp    temblor fuerte y golpe sordo en cada pisada (cuadros 1 y 3); stompSound = efecto (por defecto throw_fall)
        fadeBack la parte de atras se desvanece (0.3 = el 30% trasero), para ocultar cortes
+       roll     (motion "roll") corre con los cuadros 1-2, se encoge con el 3 y rueda girando el cuadro 4;
+                rollAt = fraccion de la pantalla recorrida antes de encogerse (0.2 por defecto)
        sound    sonido del animal al aparecer (lo ajusta a la duracion de la pasada prep_spirit_sound.py)
      Los sprites son blancos/grises; el juego los tiñe con el color del aura.
      Sin sprite se dibuja un espiritu generico con el color de su aura. */
@@ -4551,13 +4553,23 @@ canvas#game {
       // saltos en arco: un salto por cada vuelta de la animacion (cuadro 1 en el suelo, 3 en el aire)
       const cyc = (def.frames || 4) * (def.frameDuration || 5);
       sp.y = FLOOR - Math.sin(Math.PI * ((sp.t % cyc) / cyc)) * (def.hopCm || 70) * k;
+    } else if (motion === 'roll') {
+      // corre, se encoge y rueda: la fase depende de cuanto ha entrado en la pantalla
+      sp.y = FLOOR;
+      const entered = sp.dir > 0 ? sp.x + size.w / 2 : W - sp.x + size.w / 2;
+      const fd = def.frameDuration || 5;
+      if (sp.rollPhase === undefined) sp.rollPhase = 'run';
+      if (sp.rollPhase === 'run' && entered > W * (def.rollAt ?? 0.2) + size.w / 2) { sp.rollPhase = 'curl'; sp.curlT = 0; }
+      if (sp.rollPhase === 'curl' && ++sp.curlT > fd * 2) { sp.rollPhase = 'ball'; sp.spin = 0; }
+      if (sp.rollPhase === 'ball') sp.spin += spiritSpeed(sp) / Math.max(20, size.h * 0.45);
+      sp.rollFrame = sp.rollPhase === 'run' ? Math.floor(sp.t / fd) % 2 : sp.rollPhase === 'curl' ? 2 : 3;
     } else if (motion === 'swim') {
       sp.y = FLOOR - (def.altCm || 50) * k - size.h / 2 + Math.sin(sp.t * 0.09) * 20;
     } else {
       sp.y = FLOOR;
     }
     // se inclina segun hacia donde va (los terrestres no)
-    const target = motion === 'ground' || sp.t < 2 ? 0 : clamp(Math.atan2(sp.y - prevY, spiritSpeed(sp)), -0.55, 0.55);
+    const target = motion === 'ground' || motion === 'roll' || sp.t < 2 ? 0 : clamp(Math.atan2(sp.y - prevY, spiritSpeed(sp)), -0.55, 0.55);
     sp.tilt += (target - sp.tilt) * 0.3;
     const onScreen = sp.x > -size.w / 2 && sp.x < W + size.w / 2;
     if (def.shake && onScreen) shake = Math.max(shake, def.shake);
@@ -4571,6 +4583,30 @@ canvas#game {
       sp.lastFrame = fk;
     }
     if (def.flicker && sp.t % 5 === 0) sp.vis = Math.random() > 0.4;
+  }
+
+  // centro de lo dibujado en un cuadro (para girar la bola del panda sobre su centro)
+  const frameBoxCache = new Map();
+  function frameBox(im, fw, fh, cols, k) {
+    const key = im.src + '|' + k;
+    let b = frameBoxCache.get(key);
+    if (b) return b;
+    b = { cx: fw / 2, cy: fh / 2, bottom: fh, r: Math.min(fw, fh) / 2 };
+    try {
+      const c = document.createElement('canvas');
+      c.width = fw; c.height = fh;
+      const g = c.getContext('2d');
+      g.drawImage(im, (k % cols) * fw, Math.floor(k / cols) * fh, fw, fh, 0, 0, fw, fh);
+      const d = g.getImageData(0, 0, fw, fh).data;
+      let x0 = fw, y0 = fh, x1 = -1, y1 = -1;
+      for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) {
+        if (d[(y * fw + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      // bottom: donde terminan los pies (como los luchadores); r: radio medio de lo dibujado (para la bola)
+      if (x1 >= 0) b = { cx: (x0 + x1 + 1) / 2, cy: (y0 + y1 + 1) / 2, bottom: y1 + 1, r: (x1 - x0 + y1 - y0 + 2) / 4 };
+    } catch (e) { /* imagen sin permiso de lectura (file://): gira sobre el centro del cuadro */ }
+    frameBoxCache.set(key, b);
+    return b;
   }
 
   // sprite blanco/gris teñido con el color del aura (cache por imagen y color)
@@ -4620,13 +4656,27 @@ canvas#game {
       const fw = def.frameWidth || im.naturalHeight, fh = def.frameHeight || im.naturalHeight;
       const cols = Math.max(1, Math.floor(im.naturalWidth / fw));
       const n = def.frames || cols;
-      const k = Math.floor(sp.t / (def.frameDuration || 5)) % n;
+      const k = sp.rollFrame !== undefined ? sp.rollFrame % n : Math.floor(sp.t / (def.frameDuration || 5)) % n;
       const { w: dw, h: dh } = spiritSize(def);
-      const motion = def.motion || 'ground', ground = motion === 'ground', feet = ground || motion === 'hop';
+      const motion = def.motion || 'ground', ground = motion === 'ground' || motion === 'roll', feet = ground || motion === 'hop';
       // los terrestres (y los que saltan) se dibujan desde los pies; los voladores, centrados en su trayectoria
       ctx.translate(Math.round(sp.x), Math.round(ground ? FLOOR : sp.y));
       ctx.scale(sp.dir, 1);
       ctx.rotate(sp.tilt * (ground ? 0 : motion === 'hop' ? 0.5 : 1));
+      // los que pisan el suelo se apoyan donde terminan sus pies (sin el margen vacio del cuadro), como los luchadores
+      if (feet) {
+        const bx = frameBox(im, fw, fh, cols, k), sx = dw / fw, sy = dh / fh;
+        if (motion === 'roll' && sp.rollPhase === 'ball') {
+          // bola rodando: gira sobre su centro, que queda a un radio del suelo (asi nunca se hunde)
+          const cx = -dw / 2 + bx.cx * sx, cy = -dh + bx.cy * sy;
+          ctx.translate(0, -bx.r * sy - cy);
+          ctx.translate(cx, cy);
+          ctx.rotate(sp.spin);
+          ctx.translate(-cx, -cy);
+        } else {
+          ctx.translate(0, (fh - bx.bottom) * sy);
+        }
+      }
       if (def.flicker && !sp.vis) ctx.globalAlpha = 0.12;
       ctx.shadowColor = color;
       ctx.shadowBlur = 22;
