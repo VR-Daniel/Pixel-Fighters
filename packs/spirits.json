@@ -183,5 +183,18 @@
     "frameHeight": 57,
     "frames": 4,
     "sound": "assets/sound/spirits/sheep.mp3"
+  },
+  "panda": {
+    "frameDuration": 5,
+    "heightCm": 130,
+    "motion": "roll",
+    "rollAt": 0.2,
+    "speed": 14,
+    "shake": 2,
+    "src": "assets/spirits/panda.png",
+    "frameWidth": 113,
+    "frameHeight": 79,
+    "frames": 4,
+    "sound": "assets/sound/spirits/panda.mp3"
   }
 }
