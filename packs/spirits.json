@@ -196,5 +196,16 @@
     "frameHeight": 79,
     "frames": 4,
     "sound": "assets/sound/spirits/panda.mp3"
+  },
+  "koi": {
+    "frameDuration": 6,
+    "lengthCm": 190,
+    "motion": "swim",
+    "altCm": 60,
+    "speed": 13,
+    "src": "assets/spirits/koi.png",
+    "frameWidth": 125,
+    "frameHeight": 53,
+    "frames": 4
   }
 }
