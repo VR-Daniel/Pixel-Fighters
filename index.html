@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
 <title>Pixel Fighters — Arcade Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2282,6 +2282,45 @@ canvas#game {
   border-color: var(--vc-cyan);
 }
 
+/* ---------- CONTROLES TACTILES (telefono / tableta) ---------- */
+body.touch { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.touchPad { position: absolute; inset: 0; z-index: 5; display: none; pointer-events: none; touch-action: none; }
+.touchPad.visible { display: block; }
+.touchPad .tZone { position: absolute; left: 0; bottom: 0; width: 42%; height: 72%; pointer-events: auto; }
+.touchPad .tStick {
+  position: absolute; left: 4%; bottom: 7%; width: 17%; aspect-ratio: 1; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07); border: 2px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.18); pointer-events: none;
+}
+.touchPad .tKnob {
+  position: absolute; left: 50%; top: 50%; width: 44%; aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%); background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.45);
+}
+.touchPad .tStick.on { border-color: rgba(0, 240, 255, 0.6); }
+.touchPad .tBtn {
+  position: absolute; aspect-ratio: 1; border-radius: 50%; pointer-events: auto; touch-action: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: rgba(255, 255, 255, 0.09); border: 2px solid rgba(255, 255, 255, 0.32);
+  color: rgba(255, 255, 255, 0.75); font-family: var(--font-pixel); padding: 0;
+  font-size: clamp(9px, 1.5vw, 15px); line-height: 1;
+}
+.touchPad .tBtn small { font-size: 0.5em; opacity: 0.8; letter-spacing: 0.04em; }
+.touchPad .tBtn.on { background: rgba(255, 42, 133, 0.45); border-color: rgba(255, 255, 255, 0.8); color: #fff; }
+.touchPad .tFace { width: 8.2%; }
+.touchPad .tShoulder { border-radius: 10px; aspect-ratio: auto; width: 9%; height: 9%; }
+body.touch .gameActions { top: 25%; bottom: auto; right: 50%; transform: translateX(50%); }
+/* en el telefono el juego ocupa toda la pantalla (sin el margen del marco) */
+body.touch .shell { width: min(100vw, calc(100vh * 16 / 9)); width: min(100vw, calc(100dvh * 16 / 9)); padding: 0; }
+body.touch .gamebox { border-width: 2px; border-radius: 6px; outline: none; }
+body.touch .gameActions button { opacity: 0.8; }
+.rotateMsg {
+  position: fixed; inset: 0; z-index: 999; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: #060110; color: #fff5fa; font-family: var(--font-pixel); font-size: 14px; text-align: center; padding: 24px;
+}
+.rotateMsg .rotIcon { font-size: 48px; animation: rotHint 1.6s ease-in-out infinite; }
+@keyframes rotHint { 0%, 30% { transform: rotate(0deg); } 60%, 100% { transform: rotate(90deg); } }
+@media (orientation: portrait) { body.touch .rotateMsg { display: flex; } }
+
 .overlayToast {
   position: absolute;
   bottom: 14px;
@@ -2330,6 +2369,7 @@ canvas#game {
 </style>
 </head>
 <body>
+<div class="rotateMsg"><div class="rotIcon">📱</div>ROTATE YOUR DEVICE<br>TO PLAY</div>
 <main class="shell">
   <div class="gamebox" id="gamebox">
     <canvas id="game" width="960" height="540" tabindex="0" aria-label="Pixel Fighters fighting game"></canvas>
@@ -2337,6 +2377,20 @@ canvas#game {
     <!-- In-game floating pause button -->
     <div class="gameActions" id="gameActions">
       <button id="ingamePause">PAUSE · ESC</button>
+    </div>
+
+    <!-- Controles tactiles: solo en telefono / tableta y durante la pelea (mismo esquema que un mando) -->
+    <div class="touchPad" id="touchPad">
+      <div class="tZone" id="tZone"></div>
+      <div class="tStick" id="tStick"><div class="tKnob" id="tKnob"></div></div>
+      <button class="tBtn tShoulder" data-b="grab" style="left:3%;top:30%">L1<small>GRAB</small></button>
+      <button class="tBtn tShoulder" data-b="block" style="left:13.5%;top:30%">L2<small>BLOCK</small></button>
+      <button class="tBtn tShoulder" data-b="heavy" style="right:13.5%;top:30%">R1<small>HEAVY</small></button>
+      <button class="tBtn tShoulder" data-b="power" style="right:3%;top:30%">R2<small>POWER</small></button>
+      <button class="tBtn tFace" data-b="special" style="right:10.5%;bottom:35%">Y<small>SPECIAL</small></button>
+      <button class="tBtn tFace" data-b="punch" style="right:19.5%;bottom:20%">X<small>PUNCH</small></button>
+      <button class="tBtn tFace" data-b="kick" style="right:1.5%;bottom:20%">B<small>KICK</small></button>
+      <button class="tBtn tFace" data-b="jump" style="right:10.5%;bottom:5%">A<small>JUMP</small></button>
     </div>
 
     <!-- ================================================================
@@ -3207,6 +3261,10 @@ canvas#game {
   let stageView = 'map', regionIdx = 0, currentRegion = null;
   const settings = { cpuMode: true, cpuLevel: 'NORMAL', hitboxes: false, debug: false, gameMode: 'classic', noLimitRounds: 3 };
   try { Object.assign(settings, JSON.parse(localStorage.getItem('eeb-settings') || '{}')); } catch (e) {}
+  // Telefono o tableta (pantalla tactil sin mouse). ?touch=1 lo fuerza para probar en la computadora.
+  const TOUCH = /[?&]touch=1/.test(location.search) || matchMedia('(pointer: coarse)').matches ||
+    (navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches);
+  if (TOUCH) { document.body.classList.add('touch'); settings.cpuMode = true; }   // en tactil solo se juega 1P vs CPU
   if (!CPU_LEVELS[settings.cpuLevel]) settings.cpuLevel = 'NORMAL';
   if (settings.music === false) music.on = false;
   const padUI = { el: null, key: null }; // elemento de Options enfocado con el mando
@@ -6543,6 +6601,7 @@ canvas#game {
       el.classList.toggle('show', el.id === 'screen-' + name);
     }
     $id('gameActions').classList.toggle('visible', name === 'fight');
+    updateTouchPad(name);
     if (name === 'home') { closeModeScreen(); updateHomeSelection(); }
     if (name === 'stage') { setStageFoot(null); renderStages(); }
     if (name !== 'roster' && typeof setFoot === 'function') { rosterFoot = null; paintFoot(); }
@@ -7269,7 +7328,7 @@ canvas#game {
   const MODE_STEPS = {
     players: { title: 'PLAYERS', items: [
       { id: 'cpu', label: '1P VS CPU', desc: 'You against the machine.\n\nYou can change the CPU difficulty in Options.' },
-      { id: 'versus', label: '2P VERSUS', desc: 'Two players, head to head.\n\nShare the keyboard or plug in two gamepads.' }
+      { id: 'versus', label: '2P VERSUS', touchOff: true, desc: 'Two players, head to head.\n\nShare the keyboard or plug in two gamepads.' }
     ] },
     mode: { title: 'GAME MODE', items: [
       { id: 'classic', label: 'CLASSIC', desc: 'The arcade classic.\n\n90 seconds per round, best of 3. Knock your rival out, or have more health than them when the clock hits zero.' },
@@ -7303,8 +7362,9 @@ canvas#game {
     list.replaceChildren();
     st.items.forEach((it, i) => {
       const b = document.createElement('button');
-      b.className = 'arcBtn' + (i ? ' secondary' : '') + (it.disabled ? ' disabledMode' : '');
-      b.innerHTML = `<span>${it.label}${it.disabled ? '<span class="modeSoon">SOON</span>' : ''}</span>`;
+      const off = it.disabled || (TOUCH && it.touchOff);
+      b.className = 'arcBtn' + (i ? ' secondary' : '') + (off ? ' disabledMode' : '');
+      b.innerHTML = `<span>${it.label}${off ? `<span class="modeSoon">${it.disabled ? 'SOON' : 'PC ONLY'}</span>` : ''}</span>`;
       b.addEventListener('mouseenter', () => { modeIdx = i; updateModeSelection(); });
       b.onclick = () => { modeIdx = i; modeConfirm(); };
       list.appendChild(b);
@@ -7325,6 +7385,7 @@ canvas#game {
   function modeConfirm() {
     const it = MODE_STEPS[modeStep].items[modeIdx];
     if (it.disabled) { toast('CAMPAIGN · COMING SOON', true); return; }
+    if (TOUCH && it.touchOff) { toast('2 PLAYERS NEEDS A KEYBOARD OR GAMEPADS · PLAY IT ON A COMPUTER', true); return; }
     menuSfx('menu_confirm');
     if (modeStep === 'players') {
       settings.cpuMode = it.id === 'cpu';
@@ -7536,6 +7597,92 @@ canvas#game {
     return padState[index] || null;
   }
 
+  /* ---------- CONTROLES TACTILES ----------
+     Joystick a la izquierda (caminar, arriba = saltar, abajo = agacharse; doble toque a un lado = dash),
+     botones como un mando: Y especial, X puño, B patada, A salto; L1 agarre, L2 bloqueo, R1 cargado, R2 poder.
+     Escriben en el mando del jugador 1 (padState[0]); se ven solo en tactil, en la pelea y sin mando conectado. */
+  // var: showScreen puede llamar a updateTouchPad antes de que se ejecute esta parte
+  var touchHeld = new Set();
+  var touchBtnHeld = new Map();   // pointerId -> boton
+  var stickId = null;
+  var stickDirs = new Set();
+  function updateTouchPad(name = screen) {
+    const show = TOUCH && name === 'fight' && !connectedPads().length;
+    $id('touchPad').classList.toggle('visible', show);
+    if (!show) {
+      touchHeld.clear(); touchBtnHeld.clear(); stickDirs.clear(); stickId = null;
+      $id('tStick').classList.remove('on');
+      $id('tKnob').style.transform = 'translate(-50%, -50%)';
+      document.querySelectorAll('#touchPad .tBtn.on').forEach(b => b.classList.remove('on'));
+    }
+  }
+  function syncTouchHeld() {
+    touchHeld.clear();
+    for (const n of touchBtnHeld.values()) touchHeld.add(n);
+    for (const n of stickDirs) touchHeld.add(n);
+  }
+  (function initTouchPad() {
+    const zone = $id('tZone'), base = $id('tStick'), knob = $id('tKnob');
+    function moveStick(e) {
+      const r = base.getBoundingClientRect(), R = r.width / 2;
+      let dx = e.clientX - (r.left + R), dy = e.clientY - (r.top + R);
+      const d = Math.hypot(dx, dy);
+      if (d > R) { dx *= R / d; dy *= R / d; }
+      knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+      stickDirs.clear();
+      if (dx < -R * 0.35) stickDirs.add('left');
+      if (dx > R * 0.35) stickDirs.add('right');
+      if (dy > R * 0.5) stickDirs.add('down');
+      if (dy < -R * 0.55) stickDirs.add('jump');
+      syncTouchHeld();
+    }
+    function endStick(e) {
+      if (e.pointerId !== stickId) return;
+      stickId = null; stickDirs.clear(); syncTouchHeld();
+      base.classList.remove('on');
+      knob.style.transform = 'translate(-50%, -50%)';
+    }
+    zone.addEventListener('pointerdown', e => {
+      if (stickId !== null) return;
+      e.preventDefault();
+      stickId = e.pointerId;
+      zone.setPointerCapture(e.pointerId);
+      base.classList.add('on');
+      moveStick(e);
+    });
+    zone.addEventListener('pointermove', e => { if (e.pointerId === stickId) moveStick(e); });
+    zone.addEventListener('pointerup', endStick);
+    zone.addEventListener('pointercancel', endStick);
+    document.querySelectorAll('#touchPad .tBtn').forEach(btn => {
+      const name = btn.dataset.b;
+      const up = e => {
+        if (touchBtnHeld.get(e.pointerId) !== name) return;
+        touchBtnHeld.delete(e.pointerId);
+        if (![...touchBtnHeld.values()].includes(name)) btn.classList.remove('on');
+        syncTouchHeld();
+      };
+      btn.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        btn.setPointerCapture(e.pointerId);
+        touchBtnHeld.set(e.pointerId, name);
+        btn.classList.add('on');
+        syncTouchHeld();
+      });
+      btn.addEventListener('pointerup', up);
+      btn.addEventListener('pointercancel', up);
+      btn.addEventListener('contextmenu', e => e.preventDefault());
+    });
+  })();
+
+  if (TOUCH) {
+    $id('ingamePause').textContent = 'PAUSE';
+    // textos de ayuda de teclado -> tactil
+    document.querySelectorAll('.pressStart').forEach(el => el.textContent = 'TAP TO START');
+    document.querySelectorAll('.hmHint, .footHint, .homeFooter > span:last-child').forEach(el => {
+      if (/ENTER/.test(el.textContent)) el.textContent = 'TAP TO SELECT';
+    });
+  }
+
   function clearPadPressed() {
     padState.forEach(st => st.pressed.clear());
   }
@@ -7701,6 +7848,7 @@ canvas#game {
         if (ay > 0.6) now.add('down');
         if (ay < -0.6) now.add('up');   // arriba en el stick solo navega menús; saltar es el botón de abajo
       }
+      if (slot === 0) for (const n of touchHeld) now.add(n);   // controles tactiles = mando del jugador 1
       for (const name of now) if (!st.held.has(name)) st.pressed.add(name);
       st.held = now;
     }
@@ -7731,12 +7879,14 @@ canvas#game {
   window.addEventListener('gamepadconnected', e => {
     const slot = connectedPads().findIndex(g => g.index === e.gamepad.index);
     toast(`${padName(e.gamepad.id)} CONNECTED${slot >= 0 && slot < 2 ? ' · PLAYER ' + (slot + 1) : ''}`);
+    updateTouchPad();
     // sin mapeo estandar los botones pueden quedar cambiados (pasa con algunos mandos por Bluetooth en Firefox)
     if (e.gamepad.mapping !== 'standard') setTimeout(() => toast('THIS GAMEPAD HAS A NON-STANDARD LAYOUT · TRY CHROME OR EDGE', true), 2600);
     updatePadStatus();
   });
   window.addEventListener('gamepaddisconnected', e => {
     toast(`${padName(e.gamepad.id)} DISCONNECTED`, true);
+    updateTouchPad();
     updatePadStatus();
   });
   updatePadStatus();
