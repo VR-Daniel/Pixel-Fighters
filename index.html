@@ -2,7 +2,24 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<meta name="viewport" id="viewportMeta" content="width=device-width, initial-scale=1.0">
+<script>
+  // En telefono/tableta el juego se dibuja como en una pantalla de computadora de 1600 px de ancho
+  // (recuadro fijo de 1280x720, mismas letras que en la PC) y despues se encoge entero para caber.
+  (function () {
+    var touch = /[?&]touch=1/.test(location.search) || matchMedia('(pointer: coarse)').matches ||
+      (navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches);
+    if (!touch) return;
+    document.getElementById('viewportMeta').setAttribute('content', 'width=1600, user-scalable=no');
+    function fit() {
+      var k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      document.documentElement.style.setProperty('--fit', k.toFixed(4));
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 250); });
+  })();
+</script>
 <title>Pixel Fighters — Arcade Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2310,7 +2327,10 @@ body.touch { touch-action: manipulation; -webkit-user-select: none; user-select:
 .touchPad .tShoulder { border-radius: 10px; aspect-ratio: auto; width: 9%; height: 9%; }
 body.touch .gameActions { top: 25%; bottom: auto; right: 50%; transform: translateX(50%); }
 /* en el telefono el juego ocupa toda la pantalla (sin el margen del marco) */
-body.touch .shell { width: min(100vw, calc(100vh * 16 / 9)); width: min(100vw, calc(100dvh * 16 / 9)); padding: 0; }
+body.touch .shell {
+  width: 1280px; padding: 0; margin: 0;
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--fit, 1));
+}
 body.touch .gamebox { border-width: 2px; border-radius: 6px; outline: none; }
 body.touch .gameActions button { opacity: 0.8; }
 .rotateMsg {
