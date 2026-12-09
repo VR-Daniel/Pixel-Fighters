@@ -1,0 +1,212 @@
+{
+  "fighters": [
+    {
+      "id": "jack",
+      "name": "JACK",
+      "heightCm": 173,
+      "color": "#8d929c",
+      "dark": "#2c2f36",
+      "light": "#e4e6ea",
+      "skin": "#e8bfa0",
+      "hair": "#4a3020",
+      "accent": "#b8bcc6",
+      "glow": "#b8bcc6",
+      "speed": 4.6,
+      "power": 1.0,
+      "reach": 1.0,
+      "specialPower": 1.0,
+      "sprites": {
+        "idle": {
+          "src": "assets/characters/jack.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            0,
+            1
+          ],
+          "frames": 2,
+          "frameDuration": 17,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "walk": {
+          "src": "assets/characters/jack.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            2,
+            3
+          ],
+          "frames": 2,
+          "frameDuration": 7,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "crouch": {
+          "src": "assets/characters/jack.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            4
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "jump": {
+          "src": "assets/characters/jack.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            6,
+            5
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "punch": {
+          "src": "assets/characters/jack.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            7
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "kick": {
+          "src": "assets/characters/jack.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            8
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "block": {
+          "src": "assets/characters/jack.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            9
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "special": {
+          "src": "assets/characters/jack.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            10
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "hurt": {
+          "src": "assets/characters/jack.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            11
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "doublePunch": {
+          "src": "assets/characters/jack-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            0,
+            1
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "heavy": {
+          "src": "assets/characters/jack-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            2,
+            3
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "grab": {
+          "src": "assets/characters/jack-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            4,
+            5
+          ],
+          "frames": 2,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "dash": {
+          "src": "assets/characters/jack-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            6
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "backdash": {
+          "src": "assets/characters/jack-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            7
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        },
+        "fury": {
+          "src": "assets/characters/jack-moves.png",
+          "frameWidth": 256,
+          "frameHeight": 256,
+          "frameIndices": [
+            8
+          ],
+          "frames": 1,
+          "frameDuration": 8,
+          "displayWidth": 230,
+          "displayHeight": 230
+        }
+      },
+      "category": "people",
+      "voice": "male",
+      "quote": "Blink and you'll miss me!",
+      "spirit": "black_skirt_tetra"
+    }
+  ]
+}
