@@ -207,5 +207,28 @@
     "frameWidth": 125,
     "frameHeight": 53,
     "frames": 4
+  },
+  "black_skirt_tetra": {
+    "frameDuration": 5,
+    "lengthCm": 55,
+    "motion": "wave",
+    "altCm": 100,
+    "speed": 14,
+    "school": 9,
+    "src": "assets/spirits/black_skirt_tetra.png",
+    "frameWidth": 33,
+    "frameHeight": 28,
+    "frames": 4
+  },
+  "turtle": {
+    "frameDuration": 8,
+    "lengthCm": 200,
+    "motion": "ground",
+    "speed": 9,
+    "shake": 2,
+    "src": "assets/spirits/turtle.png",
+    "frameWidth": 118,
+    "frameHeight": 63,
+    "frames": 4
   }
 }

@@ -3217,6 +3217,7 @@ body.touch .gameActions button { opacity: 0.8; }
        fadeBack la parte de atras se desvanece (0.3 = el 30% trasero), para ocultar cortes
        roll     (motion "roll") corre con los cuadros 1-2, se encoge con el 3 y rueda girando el cuadro 4;
                 rollAt = fraccion de la pantalla recorrida antes de encogerse (0.2 por defecto)
+       school   cardumen: dibuja el animal N veces en grupo (p. ej. 9 peces pequeños); el golpe es el del primero
        sound    sonido del animal al aparecer (lo ajusta a la duracion de la pasada prep_spirit_sound.py)
      Los sprites son blancos/grises; el juego los tiñe con el color del aura.
      Sin sprite se dibuja un espiritu generico con el color de su aura. */
@@ -4758,8 +4759,22 @@ body.touch .gameActions button { opacity: 0.8; }
       if (def.flicker && !sp.vis) ctx.globalAlpha = 0.12;
       ctx.shadowColor = color;
       ctx.shadowBlur = 22;
-      ctx.drawImage(tintedSpirit(im, color, def), (k % cols) * fw, Math.floor(k / cols) * fh, fw, fh,
-        -dw / 2, feet ? -dh : -dh / 2, dw, dh);
+      const tinted = tintedSpirit(im, color, def);
+      const school = Math.max(1, Math.min(24, def.school | 0));
+      for (let i = 0; i < school; i++) {
+        // cardumen (school: N): el mismo dibujo repetido N veces, repartido detras y alrededor del primero,
+        // cada uno con su ondulacion, su cuadro de animacion y un tamaño un poco distinto
+        let ox = 0, oy = 0, sc = 1, ki = k;
+        if (i) {
+          const a = (i * 0.6180339) % 1, b2 = (i * 0.7548776) % 1;
+          ox = -dw * (0.35 + a * 2.6);
+          oy = (b2 - 0.5) * dh * 3.2 + Math.sin((sp.t + i * 17) * 0.11) * dh * 0.35;
+          sc = 0.72 + ((i * 0.381966) % 1) * 0.3;
+          ki = (k + i) % n;
+        }
+        ctx.drawImage(tinted, (ki % cols) * fw, Math.floor(ki / cols) * fh, fw, fh,
+          ox - dw * sc / 2, oy + (feet ? -dh * sc : -dh * sc / 2), dw * sc, dh * sc);
+      }
     } else {
       ctx.translate(Math.round(sp.x), FLOOR);
       ctx.scale(sp.dir, 1);
